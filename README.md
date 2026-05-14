@@ -1,2 +1,1 @@
-# 42_get_next_line_remake
-Remake
+*This project has been created as part of the 42 curriculum by yfirat*
