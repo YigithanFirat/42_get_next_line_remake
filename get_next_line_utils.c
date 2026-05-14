@@ -6,13 +6,13 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 13:08:01 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/14 16:21:58 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/14 16:25:24 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-size_t	ft_strlen(const char *str)
+static size_t	ft_strlen(const char *str)
 {
 	size_t	i;
 
@@ -22,7 +22,7 @@ size_t	ft_strlen(const char *str)
 	return (i);
 }
 
-void	*ft_memmove(void *dest, const void *src, size_t n)
+static void	*ft_memmove(void *dest, const void *src, size_t n)
 {
 	size_t	i;
 
