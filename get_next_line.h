@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:53:46 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/14 13:21:10 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/14 16:08:13 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,20 @@
 # endif
 
 # include <stdlib.h>
+# include <unistd.h>
 
 typedef struct s_list
 {
 	char	*store;
 	int		fd;
 	int		eof;
+	ssize_t	bytes;
+	char	*buffer;
+	int		i;
+	int		j;
+	int		k;
+	char	*str;
+	char	*st;
 }			t_list;
 
 char	*get_next_line(int fd);
