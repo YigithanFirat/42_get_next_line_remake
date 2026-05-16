@@ -12,14 +12,12 @@
 
 #include "get_next_line.h"
 
-size_t	ft_strlen(const char *s)
+size_t	ft_strlen(char *s)
 {
 	size_t	i;
 
 	i = 0;
-	if (!s)
-		return (0);
-	while (s[i] != '\0')
+	while (s[i])
 		i++;
 	return (i);
 }
@@ -91,21 +89,4 @@ char	*ft_strdup(const char *s)
 	}
 	sp[i] = '\0';
 	return (sp);
-}
-
-int	ft_lstsize(t_list *lst)
-{
-	int		i;
-	t_list	*p;
-
-	if (!lst)
-		return (0);
-	i = 0;
-	p = lst;
-	while (p != NULL)
-	{
-		p = p->next;
-		i++;
-	}
-	return (i);
 }
