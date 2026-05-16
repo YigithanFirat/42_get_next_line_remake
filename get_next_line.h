@@ -29,7 +29,6 @@ typedef struct s_list
 	char			*buffer;
 	int				i;
 	int				j;
-	int				k;
 	char			*str;
 	char			*st;
 	struct s_list	*next;
@@ -40,5 +39,6 @@ char	*ft_strchr(const char *s, int c);
 char	*ft_strjoin(char *s1, char *s2);
 char	*ft_strdup(const char *s);
 int		ft_lstsize(t_list *lst);
+size_t	ft_strlen(char *s);
 
 #endif
