@@ -60,6 +60,28 @@ static char	*get_line(t_list *node)
 	return (node->str);
 }
 
+static char	*update_buffer(t_list *node)
+{
+	node->i = 0;
+	while (node->store[node->i] && node->store[node->i] != '\n')
+		node->i++;
+	if (!node->store)
+	{
+		free(node->store);
+		return (ft_strdup(""));
+	}
+	node->str = malloc(ft_lstsize(node) - node->i + 1);
+	if (!node->str)
+		return (ft_strdup(""));
+	node->i++;
+	node->j = 0;
+	while (node->store[node->i])
+		node->str[node->j++] = node->store[node->i++];
+	node->str[node->i] = '\0';
+	free(node->store);
+	return (node->str);
+}
+
 char	*get_next_line(int fd)
 {
 	static t_list	*node;
@@ -71,5 +93,6 @@ char	*get_next_line(int fd)
 	if (!node->store)
 		return (ft_strdup(""));
 	node->line = get_line(node);
+	node->store = update_buffer(node);
 	return (node->line);
 }
