@@ -35,6 +35,31 @@ static char	*read_from_file_descriptor(int fd, t_list *node)
 	return (node->store);
 }
 
+static char	*get_line(t_list *node)
+{
+	node->i = 0;
+	if (!node->store)
+		return (ft_strdup(""));
+	while (node->store[node->i] && node->store[node->i] != '\n')
+		node->i++;
+	node->str = malloc(node->i + 2);
+	if (!node->str)
+		return (ft_strdup(""));
+	node->i = 0;
+	while (node->store[node->i] && node->store[node->i] != '\n')
+	{
+		node->str[node->i] = node->store[node->i];
+		node->i++;
+	}
+	if (node->store[node->i] == '\n')
+	{
+		node->str[node->i] = '\n';
+		node->i++;
+	}
+	node->str[node->i] = '\0';
+	return (node->str);
+}
+
 char	*get_next_line(int fd)
 {
 	static t_list	*node;
@@ -43,5 +68,8 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (ft_strdup(""));
 	node->store = read_from_file_descriptor(fd, node);
+	if (!node->store)
+		return (ft_strdup(""));
+	node->line = get_line(node);
 	return (node->line);
 }
