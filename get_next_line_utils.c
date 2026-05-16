@@ -24,33 +24,6 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-static void	*ft_memmove(void *dest, const void *src, size_t n)
-{
-	size_t	i;
-
-	if (!dest && !src)
-		return (NULL);
-	if (dest < src)
-	{
-		i = 0;
-		while (i < n)
-		{
-			((unsigned char *)dest)[i] = ((const unsigned char *)src)[i];
-			i++;
-		}
-	}
-	else
-	{
-		i = n;
-		while (i > 0)
-		{
-			i--;
-			((unsigned char *)dest)[i] = ((const unsigned char *)src)[i];
-		}
-	}
-	return (dest);
-}
-
 char	*ft_strchr(const char *s, int c)
 {
 	size_t	i;
@@ -118,4 +91,21 @@ char	*ft_strdup(const char *s)
 	}
 	sp[i] = '\0';
 	return (sp);
+}
+
+int	ft_lstsize(t_list *lst)
+{
+	int		i;
+	t_list	*p;
+
+	if (!lst)
+		return (0);
+	i = 0;
+	p = lst;
+	while (p != NULL)
+	{
+		p = p->next;
+		i++;
+	}
+	return (i);
 }
