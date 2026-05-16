@@ -12,21 +12,36 @@
 
 #include "get_next_line.h"
 
+static char	*read_from_file_descriptor(int fd, t_list *node)
+{
+	node->buffer = malloc(BUFFER_SIZE + 1);
+	if (!node->buffer)
+		return (ft_strdup(""));
+	while (!ft_strchr(node->store, '\n'))
+	{
+		node->bytes = read(fd, node->buffer, BUFFER_SIZE);
+		if (node->bytes == -1)
+		{
+			free(node->store);
+			free(node->buffer);
+			return (ft_strdup(""));
+		}
+		else if (node->bytes == 0)
+			break ;
+		node->buffer[node->bytes] = '\0';
+		node->store = ft_strjoin(node->store, node->store);
+	}
+	free(node->buffer);
+	return (node->store);
+}
+
 char	*get_next_line(int fd)
 {
 	static t_list	*node;
-	char			*line;
 
+	node->store = NULL;
 	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (NULL);
-	if (!node)
-	{
-		node = malloc(sizeof(t_list));
-		if (!node)
-			return (NULL);
-		node->store = NULL;
-		node->fd = fd;
-		node->eof = 0;
-	}
-	return (line);
+		return (ft_strdup(""));
+	node->store = read_from_file_descriptor(fd, node);
+	return (node->line);
 }
