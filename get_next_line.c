@@ -29,7 +29,7 @@ static char	*read_from_file_descriptor(int fd, t_list *node)
 		else if (node->bytes == 0)
 			break ;
 		node->buffer[node->bytes] = '\0';
-		node->store = ft_strjoin(node->store, node->store);
+		node->store = ft_strjoin(node->store, node->buffer);
 	}
 	free(node->buffer);
 	return (node->store);
@@ -86,6 +86,9 @@ char	*get_next_line(int fd)
 {
 	static t_list	*node;
 
+	node = malloc(sizeof(t_list));
+	if (!node)
+		return (ft_strdup(""));
 	node->store = NULL;
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (ft_strdup(""));
