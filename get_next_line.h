@@ -22,20 +22,23 @@
 
 typedef struct s_list
 {
-	char	*store;
-	int		fd;
-	int		eof;
-	ssize_t	bytes;
-	char	*buffer;
-	int		i;
-	int		j;
-	int		k;
-	char	*str;
-	char	*st;
-}			t_list;
+	char			*store;
+	int				eof;
+	char			*line;
+	ssize_t			bytes;
+	char			*buffer;
+	int				i;
+	int				j;
+	int				k;
+	char			*str;
+	char			*st;
+	struct s_list	*next;
+}					t_list;
 
 char	*get_next_line(int fd);
 char	*ft_strchr(const char *s, int c);
 char	*ft_strjoin(char const *s1, char const *s2);
+char	*ft_strdup(const char *s);
+int		ft_lstsize(t_list *lst);
 
 #endif
