@@ -14,10 +14,9 @@
 
 static char	*read_from_file_descriptor(int fd, t_list *node)
 {
-	node->buffer = malloc(BUFFER_SIZE + 1);
 	if (!node->buffer)
 		return (ft_strdup(""));
-	while (!ft_strchr(node->store, '\n'))
+	while (!(ft_strchr(node->store, '\n')))
 	{
 		node->bytes = read(fd, node->buffer, BUFFER_SIZE);
 		if (node->bytes == -1)
@@ -63,21 +62,27 @@ static char	*get_line(t_list *node)
 static char	*update_buffer(t_list *node)
 {
 	node->i = 0;
+	if (!node->store)
+		return (ft_strdup(""));
 	while (node->store[node->i] && node->store[node->i] != '\n')
 		node->i++;
-	if (!node->store)
-	{
-		free(node->store);
+	node->str = malloc(ft_strlen(node->store) - node->i + 1);
+	if (node->str)
 		return (ft_strdup(""));
-	}
-	node->str = malloc(ft_lstsize(node) - node->i + 1);
-	if (!node->str)
-		return (ft_strdup(""));
-	node->i++;
+	node->i += 2;
 	node->j = 0;
 	while (node->store[node->i])
-		node->str[node->j++] = node->store[node->i++];
-	node->str[node->i] = '\0';
+	{
+		node->str[node->j] = node->store[node->i];
+		node->i++;
+		node->j++;
+	}
+	if (node->store[node->i] == '\0')
+	{
+		node->str[node->j] = '\0';
+		node->i++;
+		node->j++;
+	}
 	free(node->store);
 	return (node->str);
 }
