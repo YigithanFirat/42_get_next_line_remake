@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:56:18 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/18 13:06:30 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/18 14:25:10 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,12 +78,6 @@ static char	*update_buffer(t_list *node)
 	while (node->store[node->i])
 	{
 		node->str[node->j] = node->store[node->i];
-		node->i++;
-		node->j++;
-	}
-	if (node->store[node->i] == '\0')
-	{
-		node->str[node->j] = '\0';
 		node->i++;
 		node->j++;
 	}
