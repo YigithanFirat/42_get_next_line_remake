@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:56:18 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/18 15:50:34 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/18 16:08:58 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,8 @@ char	*get_next_line(int fd)
 {
 	static t_list	*node;
 
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
 	if (!node)
 	{
 		node = malloc(sizeof(t_list));
@@ -95,10 +97,10 @@ char	*get_next_line(int fd)
 			return (NULL);
 		node->store = ft_strdup("");
 	}
-	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (NULL);
 	node->store = read_from_file_descriptor(fd, node);
 	if (!node->store)
+		return (NULL);
+	if (node->store[0] == '\0')
 		return (NULL);
 	node->line = get_line(node);
 	node->store = update_buffer(node);
