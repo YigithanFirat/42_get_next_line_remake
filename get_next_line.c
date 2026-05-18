@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:56:18 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/18 15:20:47 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/18 15:50:34 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static char	*read_from_file_descriptor(int fd, t_list *node)
 {
 	node->buffer = malloc(BUFFER_SIZE + 1);
 	if (!node->buffer)
-		return (ft_strdup(""));
+		return (NULL);
 	while (!(ft_strchr(node->store, '\n')))
 	{
 		node->bytes = read(fd, node->buffer, BUFFER_SIZE);
@@ -24,7 +24,7 @@ static char	*read_from_file_descriptor(int fd, t_list *node)
 		{
 			free(node->store);
 			free(node->buffer);
-			return (ft_strdup(""));
+			return (NULL);
 		}
 		else if (node->bytes == 0)
 			break ;
@@ -39,12 +39,12 @@ static char	*get_line(t_list *node)
 {
 	node->i = 0;
 	if (!node->store)
-		return (ft_strdup(""));
+		return (NULL);
 	while (node->store[node->i] && node->store[node->i] != '\n')
 		node->i++;
 	node->str = malloc(node->i + 2);
 	if (!node->str)
-		return (ft_strdup(""));
+		return (NULL);
 	node->i = 0;
 	while (node->store[node->i] && node->store[node->i] != '\n')
 	{
@@ -64,12 +64,12 @@ static char	*update_buffer(t_list *node)
 {
 	node->i = 0;
 	if (!node->store)
-		return (ft_strdup(""));
+		return (NULL);
 	while (node->store[node->i] && node->store[node->i] != '\n')
 		node->i++;
 	node->str = malloc(ft_strlen(node->store) - node->i + 1);
 	if (!node->str)
-		return (ft_strdup(""));
+		return (NULL);
 	if (node->store[node->i] == '\n')
 		node->i++;
 	node->j = 0;
@@ -92,14 +92,14 @@ char	*get_next_line(int fd)
 	{
 		node = malloc(sizeof(t_list));
 		if (!node)
-			return (ft_strdup(""));
+			return (NULL);
 		node->store = ft_strdup("");
 	}
 	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (ft_strdup(""));
+		return (NULL);
 	node->store = read_from_file_descriptor(fd, node);
 	if (!node->store)
-		return (ft_strdup(""));
+		return (NULL);
 	node->line = get_line(node);
 	node->store = update_buffer(node);
 	return (node->line);
