@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 13:08:01 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/14 16:25:24 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/18 16:23:30 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,28 +65,4 @@ char	*ft_strjoin(char *s1, char *s2)
 	str[i] = '\0';
 	free(s1);
 	return (str);
-}
-
-char	*ft_strdup(const char *s)
-{
-	size_t	s_length;
-	size_t	i;
-	char	*sp;
-
-	s_length = 0;
-	if (!s)
-		return (NULL);
-	while (s[s_length])
-		s_length++;
-	sp = (char *)malloc(s_length + 1);
-	if (sp == NULL)
-		return (NULL);
-	i = 0;
-	while (s[i] != '\0')
-	{
-		sp[i] = s[i];
-		i++;
-	}
-	sp[i] = '\0';
-	return (sp);
 }
