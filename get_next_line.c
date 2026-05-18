@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:56:18 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/18 15:15:55 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/18 15:20:47 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,7 @@ static char	*update_buffer(t_list *node)
 		node->i++;
 		node->j++;
 	}
+	node->str[node->j] = '\0';
 	free(node->store);
 	return (node->str);
 }
