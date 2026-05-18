@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:56:18 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/18 17:30:29 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/18 17:42:46 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,9 @@ static char	*read_from_file_descriptor(int fd, t_list *node)
 			return (NULL);
 		}
 		else if (node->bytes == 0)
-		{
 			node->eof = 1;
+		if (node->eof == 1)
 			break ;
-		}
 		node->buffer[node->bytes] = '\0';
 		node->store = ft_strjoin(node->store, node->buffer);
 		node->eof = 0;
