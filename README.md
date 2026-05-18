@@ -32,7 +32,7 @@ Bu projede, verileri takip etmek ve fonksiyon çağrıları arasında kaybetmeme
 
 ### Compilation
 
-Bu proje bir kütüphane mantığıyla tasarlandığı için doğrudan bir `main` fonksiyonu içermez. Projenizi test etmek için bir `main.c` oluşturduktan sonra aşağıdaki komut yardımıyla derleyebilirsiniz:
+Bu proje bir kütüphane mantığıyla tasarlandığı için doğrudan bir `main` fonksiyonu içermez. Projenizi test etmek için bir `main.c` oluşturduktan sonra aşağıdaki komut yardımıyla derleyebilirsiniz. Aşağıda olan C kodları `main.c` dosyasına atılarak kullanılabilir.
 
 ```C
 #include "get_next_line.h"
