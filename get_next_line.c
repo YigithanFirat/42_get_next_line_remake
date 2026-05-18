@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:56:18 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/18 16:20:48 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/18 17:20:53 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,11 @@ static char	*read_from_file_descriptor(int fd, t_list *node)
 			free(node->buffer);
 			return (NULL);
 		}
-		else if (node->bytes == 0)
+		else if (node->bytes == 0 && node->eof == 1)
 			break ;
 		node->buffer[node->bytes] = '\0';
 		node->store = ft_strjoin(node->store, node->buffer);
+		node->eof = 0;
 	}
 	free(node->buffer);
 	return (node->store);
@@ -67,21 +68,21 @@ static char	*update_buffer(t_list *node)
 		return (NULL);
 	while (node->store[node->i] && node->store[node->i] != '\n')
 		node->i++;
-	node->str = malloc(ft_strlen(node->store) - node->i + 1);
-	if (!node->str)
+	node->st = malloc(ft_strlen(node->store) - node->i + 1);
+	if (!node->st)
 		return (NULL);
 	if (node->store[node->i] == '\n')
 		node->i++;
 	node->j = 0;
 	while (node->store[node->i])
 	{
-		node->str[node->j] = node->store[node->i];
+		node->st[node->j] = node->store[node->i];
 		node->i++;
 		node->j++;
 	}
-	node->str[node->j] = '\0';
+	node->st[node->j] = '\0';
 	free(node->store);
-	return (node->str);
+	return (node->st);
 }
 
 char	*get_next_line(int fd)
@@ -97,6 +98,7 @@ char	*get_next_line(int fd)
 			return (NULL);
 		node->store = NULL;
 	}
+	node->eof = 1;
 	node->store = read_from_file_descriptor(fd, node);
 	if (!node->store)
 		return (NULL);
