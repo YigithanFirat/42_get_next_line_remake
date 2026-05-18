@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:56:18 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/18 13:03:30 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/18 13:06:30 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ static char	*read_from_file_descriptor(int fd, t_list *node)
 		return (ft_strdup(""));
 	while (!(ft_strchr(node->store, '\n')))
 	{
+		if (node->store[0] == '\0')
+			return (ft_strdup(""));
 		node->bytes = read(fd, node->buffer, BUFFER_SIZE);
 		if (node->bytes == -1)
 		{
