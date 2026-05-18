@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:56:18 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/18 16:08:58 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/18 16:13:29 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,11 @@ char	*get_next_line(int fd)
 	if (!node->store)
 		return (NULL);
 	if (node->store[0] == '\0')
+	{
+		free(node->store);
+		free(node);
 		return (NULL);
+	}
 	node->line = get_line(node);
 	node->store = update_buffer(node);
 	return (node->line);
