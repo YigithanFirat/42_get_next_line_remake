@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:56:18 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/14 13:25:05 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/18 12:53:14 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 static char	*read_from_file_descriptor(int fd, t_list *node)
 {
+	node->buffer = malloc(sizeof(t_list));
 	if (!node->buffer)
 		return (ft_strdup(""));
 	while (!(ft_strchr(node->store, '\n')))
@@ -67,9 +68,10 @@ static char	*update_buffer(t_list *node)
 	while (node->store[node->i] && node->store[node->i] != '\n')
 		node->i++;
 	node->str = malloc(ft_strlen(node->store) - node->i + 1);
-	if (node->str)
+	if (!node->str)
 		return (ft_strdup(""));
-	node->i += 2;
+	if (node->store[node->i] == '\n')
+		node->i++;
 	node->j = 0;
 	while (node->store[node->i])
 	{
@@ -91,10 +93,6 @@ char	*get_next_line(int fd)
 {
 	static t_list	*node;
 
-	node = malloc(sizeof(t_list));
-	if (!node)
-		return (ft_strdup(""));
-	node->store = NULL;
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (ft_strdup(""));
 	node->store = read_from_file_descriptor(fd, node);
