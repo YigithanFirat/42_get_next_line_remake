@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:56:18 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/18 16:13:29 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/18 16:20:48 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ char	*get_next_line(int fd)
 		node = malloc(sizeof(t_list));
 		if (!node)
 			return (NULL);
-		node->store = ft_strdup("");
+		node->store = NULL;
 	}
 	node->store = read_from_file_descriptor(fd, node);
 	if (!node->store)
