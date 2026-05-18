@@ -34,6 +34,33 @@ Bu projede, verileri takip etmek ve fonksiyon çağrıları arasında kaybetmeme
 
 Bu proje bir kütüphane mantığıyla tasarlandığı için doğrudan bir `main` fonksiyonu içermez. Projenizi test etmek için bir `main.c` oluşturduktan sonra aşağıdaki komut yardımıyla derleyebilirsiniz:
 
+```C
+#include "get_next_line.h"
+#include <stdio.h>
+#include <fcntl.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+int	main(void)
+{
+	char	*tmp;
+	int		fd;
+
+	fd = open("test.txt", O_RDONLY);
+	if (fd == -1)
+		printf("Dosya açılamadı!\n");
+	tmp = get_next_line(fd);
+	while (tmp)
+	{
+		printf("%s", tmp);
+		free(tmp);
+		tmp = get_next_line(fd);
+	}
+	close(fd);
+	return (0);
+}
+```
+
 ```bash
 cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c main.c -o gnl
 ```
@@ -43,7 +70,7 @@ cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c
 Derleme aşamasından sonra oluşan gnl dosyasını aşağıdaki çalıştırarak çıktılara bakabilirsiniz.
 
 ```bash
-./gnl
+./gnl <dosya_adi> || ./gnl
 ```
 
 ### Resources
