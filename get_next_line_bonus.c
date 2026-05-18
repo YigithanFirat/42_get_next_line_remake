@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 17:35:42 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/18 17:38:57 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/18 21:47:54 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@
 
 #include "get_next_line_bonus.h"
 
-static char	*read_from_file_descriptor(int fd, t_list *node)
+static char	*read_from_file_descriptor_bonus(int fd, t_list *node)
 {
 	node->buffer = malloc(BUFFER_SIZE + 1);
 	if (!node->buffer)
@@ -51,7 +51,7 @@ static char	*read_from_file_descriptor(int fd, t_list *node)
 	return (node->store);
 }
 
-static char	*get_line(t_list *node)
+static char	*get_line_bonus(t_list *node)
 {
 	node->i = 0;
 	if (!node->store)
@@ -76,7 +76,7 @@ static char	*get_line(t_list *node)
 	return (node->str);
 }
 
-static char	*update_buffer(t_list *node)
+static char	*update_buffer_bonus(t_list *node)
 {
 	node->i = 0;
 	if (!node->store)
@@ -100,11 +100,11 @@ static char	*update_buffer(t_list *node)
 	return (node->st);
 }
 
-char	*get_next_line(int fd)
+char	*get_next_line_bonus(int fd)
 {
 	static t_list	*node;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if ((fd < 0 || fd > FD_SETSIZE) && BUFFER_SIZE <= 0)
 		return (NULL);
 	if (!node)
 	{
@@ -114,7 +114,7 @@ char	*get_next_line(int fd)
 		node->store = NULL;
 	}
 	node->eof = 0;
-	node->store = read_from_file_descriptor(fd, node);
+	node->store = read_from_file_descriptor_bonus(fd, node);
 	if (!node->store)
 		return (NULL);
 	if (node->store[0] == '\0')
@@ -123,7 +123,7 @@ char	*get_next_line(int fd)
 		free(node);
 		return (NULL);
 	}
-	node->line = get_line(node);
-	node->store = update_buffer(node);
+	node->line = get_line_bonus(node);
+	node->store = update_buffer_bonus(node);
 	return (node->line);
 }
