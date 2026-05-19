@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:56:18 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/19 12:00:47 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/19 13:00:28 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ static char	*update_buffer(t_list *node)
 	node->i = 0;
 	if (!node->store)
 		return (NULL);
-	while (node->store[node->i] && node->store[node->i] != '\n')
+	while (node->store[node->i] && (node->store[node->i]) != '\n')
 		node->i++;
 	node->st = malloc(ft_strlen(node->store) - node->i + 1);
 	if (!node->st)
