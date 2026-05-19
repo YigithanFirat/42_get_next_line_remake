@@ -6,14 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/19 21:14:58 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/19 21:44:41 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/19 21:52:30 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line_bonus.h"
-
-char	*get_next_line()
-{
-	static t_list	*node;
-	
-}
