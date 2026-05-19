@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 17:33:25 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/18 21:47:06 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/19 21:44:20 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,27 +17,17 @@
 #  define BUFFER_SIZE 42
 # endif
 
-# ifndef FD_SETSIZE
-#  define FD_SETSIZE 1024
-# endif
-
 # include <stdlib.h>
 # include <unistd.h>
 
 typedef struct s_list
 {
+	int				fd;
 	char			*store;
-	int				eof;
-	char			*line;
-	ssize_t			bytes;
-	char			*buffer;
-	int				i;
-	int				j;
-	char			*str;
-	char			*st;
+	struct s_list	*next;
 }					t_list;
 
-char	*get_next_line_bonus(int fd);
+char	*get_next_line(int fd);
 char	*ft_strchr(const char *s, int c);
 char	*ft_strjoin(char *s1, char *s2);
 size_t	ft_strlen(char *s);
