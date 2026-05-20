@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 17:33:25 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/19 21:52:42 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/20 19:56:56 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@
 
 typedef struct s_list
 {
-	char			*store;
 	int				eof;
+	int				fd;
 	char			*line;
 	ssize_t			bytes;
 	char			*buffer;
@@ -31,6 +31,7 @@ typedef struct s_list
 	int				j;
 	char			*str;
 	char			*st;
+	struct s_list	*next;
 }					t_list;
 
 char	*get_next_line(int fd);
