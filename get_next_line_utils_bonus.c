@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 17:35:46 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/20 22:23:22 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/20 22:40:01 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,14 +48,12 @@ t_list	*ft_lstnew(void *content)
 	return (node);
 }
 
-size_t	ft_strlen(char *s)
+void	ft_lstdelone(t_list *lst, void (*del)(void *))
 {
-	size_t	i;
-
-	i = 0;
-	while (s[i])
-		i++;
-	return (i);
+	if (!lst || !del)
+		return ;
+	del(lst->store);
+	free(lst);
 }
 
 char	*ft_strjoin(char *s1, char *s2)
@@ -71,15 +69,19 @@ char	*ft_strjoin(char *s1, char *s2)
 	}
 	if (!s1 || !s2)
 		return (NULL);
-	str = malloc((ft_strlen(s1) + ft_strlen(s2) + 1) * sizeof(char));
+	while (s1)
+		i++;
+	while (s2)
+		j++;
+	str = malloc((i + j + 1) * sizeof(char));
 	if (!str)
 		return (NULL);
 	i = -1;
-	j = 0;
+	j = -1;
 	while (s1[++i])
 		str[i] = s1[i];
-	while (s2[j])
-		str[i++] = s2[j++];
+	while (s2[++j])
+		str[i++] = s2[++j];
 	str[i] = '\0';
 	free(s1);
 	return (str);
