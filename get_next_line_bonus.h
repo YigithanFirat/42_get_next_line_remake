@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 17:33:25 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/20 19:56:56 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/20 22:04:51 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,12 +31,12 @@ typedef struct s_list
 	int				j;
 	char			*str;
 	char			*st;
+	char			*store;
 	struct s_list	*next;
 }					t_list;
 
-char	*get_next_line(int fd);
-char	*ft_strchr(const char *s, int c);
+void	ft_lstadd_back(t_list **lst, t_list *new);
+t_list	*ft_lstnew(void *content);
 char	*ft_strjoin(char *s1, char *s2);
-size_t	ft_strlen(char *s);
 
 #endif
