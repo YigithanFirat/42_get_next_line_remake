@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 19:53:28 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/20 22:29:02 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/20 22:36:41 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,11 @@ static char	*update_buffer(t_list *node)
 		return (NULL);
 	while (node->store[node->i] && (node->store[node->i]) != '\n')
 		node->i++;
+	if (node->store[node->i] == '\0')
+	{
+		free(node->store);
+		return (NULL);
+	}
 	node->st = malloc(ft_strlen(node->store) - node->i + 1);
 	if (!node->st)
 		return (NULL);
@@ -113,7 +118,8 @@ char	*get_next_line(int fd)
 	tmp->store = read_from_file_descriptor(fd, tmp);
 	tmp->line = get_line(tmp);
 	tmp->store = update_buffer(tmp);
-	if (tmp->store == NULL)
-		free(tmp);
+	tmp->ret = tmp->line;
 	return (tmp->line);
+	head = head->next;
+	ft_lstdelone(tmp, free);
 }
