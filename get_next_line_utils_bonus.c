@@ -6,11 +6,20 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 17:35:46 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/20 22:40:01 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/21 01:30:31 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
+
+t_list	*ft_lstlast(t_list *lst)
+{
+	if (!lst)
+		return (NULL);
+	while (lst->next != NULL)
+		lst = lst->next;
+	return (lst);
+}
 
 void	ft_lstadd_back(t_list **lst, t_list *new)
 {
@@ -25,15 +34,6 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 	}
 	node = ft_lstlast(*lst);
 	node->next = new;
-}
-
-t_list	*ft_lstlast(t_list *lst)
-{
-	if (!lst)
-		return (NULL);
-	while (lst->next != NULL)
-		lst = lst->next;
-	return (lst);
 }
 
 t_list	*ft_lstnew(void *content)
