@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 19:53:28 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/20 22:36:41 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/21 01:29:47 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,12 @@ static char	*read_from_file_descriptor(int fd, t_list *node)
 	node->buffer = malloc(BUFFER_SIZE + 1);
 	if (!node->buffer)
 		return (NULL);
-	while (!node->store || !(ft_strchr(node->store, '\n')))
+	while (!node->store || !ft_strchr(node->store, '\n'))
 	{
 		node->bytes = read(fd, node->buffer, BUFFER_SIZE);
 		if (node->bytes == -1)
 		{
 			free(node->store);
-			free(node->buffer);
 			node->store = NULL;
 			return (NULL);
 		}
@@ -99,6 +98,8 @@ char	*get_next_line(int fd)
 {
 	static t_list	*head;
 	t_list			*tmp;
+	t_list			*prev;
+	char			*line_to_return;
 
 	tmp = head;
 	while (tmp)
@@ -118,8 +119,19 @@ char	*get_next_line(int fd)
 	tmp->store = read_from_file_descriptor(fd, tmp);
 	tmp->line = get_line(tmp);
 	tmp->store = update_buffer(tmp);
-	tmp->ret = tmp->line;
-	return (tmp->line);
-	head = head->next;
-	ft_lstdelone(tmp, free);
+	line_to_return = tmp->line;
+	if (!tmp->store)
+	{
+		if (head == tmp)
+			head = head->next;
+		else
+		{
+			prev = head;
+			while (prev->next != tmp)
+				prev = prev->next;
+			prev->next = tmp->next;
+		}
+		ft_lstdelone(tmp, free);
+	}
+	return (line_to_return);
 }
