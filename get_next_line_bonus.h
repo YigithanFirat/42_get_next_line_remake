@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 17:33:25 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/20 22:24:02 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/20 22:36:50 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ typedef struct s_list
 	int				eof;
 	int				fd;
 	char			*line;
+	char			*ret;
 	ssize_t			bytes;
 	char			*buffer;
 	int				i;
@@ -39,5 +40,6 @@ void	ft_lstadd_back(t_list **lst, t_list *new);
 t_list	*ft_lstnew(void *content);
 char	*ft_strjoin(char *s1, char *s2);
 char	*get_next_line(int fd);
+void	ft_lstdelone(t_list *lst, void (*del)(void *));
 
 #endif
