@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 19:53:28 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/21 08:57:35 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/21 13:33:43 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,11 +99,16 @@ char	*get_next_line(int fd)
 	static t_list	*head;
 	t_list			*tmp;
 	t_list			*prev;
-	char			*final_line;
 
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	prev = NULL;
 	tmp = head;
 	while (tmp && tmp->fd != fd)
+	{
+		prev = tmp;
 		tmp = tmp->next;
+	}
 	if (!tmp)
 		ft_lstadd_back(&head, tmp = ft_lstnew(NULL));
 	if (!tmp)
@@ -114,14 +119,9 @@ char	*get_next_line(int fd)
 	tmp->store = update_buffer(tmp);
 	if (tmp->store)
 		return (tmp->line);
-	prev = head;
 	if (head == tmp)
 		head = head->next;
-	while (head != tmp && prev->next != tmp)
-		prev = prev->next;
-	if (head != tmp)
+	else
 		prev->next = tmp->next;
-	final_line = tmp->line;
-	free(tmp);
-	return (final_line);
+	return (free(tmp), free(tmp->store), tmp->line);
 }
