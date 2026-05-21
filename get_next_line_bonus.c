@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 19:53:28 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/21 22:21:31 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/22 02:20:57 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,5 +120,5 @@ char	*get_next_line(int fd)
 		return (NULL);
 	curr->line = get_line(curr);
 	curr->store = update_buffer(curr);
-	return (curr->line);
+	return (free(curr->store), free(curr->line), curr->line);
 }
