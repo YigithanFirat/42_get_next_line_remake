@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 19:53:28 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/21 13:33:43 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/21 22:21:31 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,31 +97,28 @@ static char	*update_buffer(t_list *node)
 char	*get_next_line(int fd)
 {
 	static t_list	*head;
-	t_list			*tmp;
-	t_list			*prev;
+	t_list			*curr;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	prev = NULL;
-	tmp = head;
-	while (tmp && tmp->fd != fd)
+	curr = head;
+	while (curr && curr->fd != fd)
+		curr = curr->next;
+	if (!curr)
 	{
-		prev = tmp;
-		tmp = tmp->next;
+		curr = malloc(sizeof(t_list));
+		if (!curr)
+			return (NULL);
+		curr->fd = fd;
+		curr->store = NULL;
+		curr->next = head;
+		head = curr;
 	}
-	if (!tmp)
-		ft_lstadd_back(&head, tmp = ft_lstnew(NULL));
-	if (!tmp)
+	curr->eof = 0;
+	curr->store = read_from_file_descriptor(fd, curr);
+	if (!curr->store || curr->store[0] == '\0')
 		return (NULL);
-	tmp->fd = fd;
-	tmp->store = read_from_file_descriptor(fd, tmp);
-	tmp->line = get_line(tmp);
-	tmp->store = update_buffer(tmp);
-	if (tmp->store)
-		return (tmp->line);
-	if (head == tmp)
-		head = head->next;
-	else
-		prev->next = tmp->next;
-	return (free(tmp), free(tmp->store), tmp->line);
+	curr->line = get_line(curr);
+	curr->store = update_buffer(curr);
+	return (curr->line);
 }
