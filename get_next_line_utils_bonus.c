@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 17:35:46 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/21 08:54:58 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/21 12:15:37 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,21 +60,22 @@ char	*ft_strjoin(char *s1, char *s2)
 	if (!s1)
 	{
 		s1 = malloc(1 * sizeof(char));
-		if (!s1)
-			return (NULL);
 		s1[0] = '\0';
 	}
+	if (!s1 || !s2)
+		return (NULL);
 	str = malloc((ft_strlen(s1) + ft_strlen(s2) + 1) * sizeof(char));
 	if (!str)
 		return (NULL);
-	i = 0;
+	i = -1;
 	j = 0;
-	while (s1[i])
-		str[i++] = s1[j++];
+	while (s1[++i])
+		str[i] = s1[i];
 	while (s2[j])
-		str[i++] = s2[j];
+		str[i++] = s2[j++];
 	str[i] = '\0';
-	return (free(s1), str);
+	free(s1);
+	return (str);
 }
 
 char	*ft_strchr(const char *s, int c)
