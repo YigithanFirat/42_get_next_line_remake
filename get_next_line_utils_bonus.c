@@ -6,20 +6,11 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 17:35:46 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/21 08:16:32 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/21 08:54:58 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
-
-t_list	*ft_lstlast(t_list *lst)
-{
-	if (!lst)
-		return (NULL);
-	while (lst->next != NULL)
-		lst = lst->next;
-	return (lst);
-}
 
 void	ft_lstadd_back(t_list **lst, t_list *new)
 {
@@ -32,7 +23,9 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 		*lst = new;
 		return ;
 	}
-	node = ft_lstlast(*lst);
+	node = *lst;
+	while (node->next != NULL)
+		node = node->next;
 	node->next = new;
 }
 
@@ -77,9 +70,27 @@ char	*ft_strjoin(char *s1, char *s2)
 	i = 0;
 	j = 0;
 	while (s1[i])
-		str[i] = s1[i];
+		str[i++] = s1[j++];
 	while (s2[j])
 		str[i++] = s2[j];
 	str[i] = '\0';
 	return (free(s1), str);
+}
+
+char	*ft_strchr(const char *s, int c)
+{
+	size_t	i;
+
+	i = 0;
+	if (!s)
+		return (NULL);
+	while (s[i])
+	{
+		if ((unsigned char)s[i] == (unsigned char) c)
+			return ((char *)s + i);
+		i++;
+	}
+	if (c == '\0')
+		return ((char *)(s + i));
+	return (NULL);
 }
