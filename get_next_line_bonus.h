@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 17:33:25 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/21 12:35:32 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/21 22:22:24 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ void	ft_lstadd_back(t_list **lst, t_list *new);
 t_list	*ft_lstnew(void *content);
 char	*ft_strjoin(char *s1, char *s2);
 char	*get_next_line(int fd);
-void	ft_lstdelone(t_list *lst, void (*del)(void *));
 size_t	ft_strlen(char *s);
 char	*ft_strchr(const char *s, int c);
 
