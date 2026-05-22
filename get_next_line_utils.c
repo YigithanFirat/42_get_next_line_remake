@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 13:08:01 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/23 01:50:08 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/23 02:22:31 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,4 +79,17 @@ void	*free_all(t_list **node)
 		*node = NULL;
 	}
 	return (NULL);
+}
+
+void	initialized(t_list *node)
+{
+	node->store = NULL;
+	node->buffer = NULL;
+	node->line = NULL;
+	node->str = NULL;
+	node->st = NULL;
+	node->eof = 0;
+	node->bytes = 0;
+	node->i = 0;
+	node->j = 0;
 }
