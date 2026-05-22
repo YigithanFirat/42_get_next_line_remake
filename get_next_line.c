@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:56:18 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/19 13:00:28 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/22 21:23:57 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,10 +41,12 @@ static char	*read_from_file_descriptor(int fd, t_list *node)
 static char	*get_line(t_list *node)
 {
 	node->i = 0;
-	if (!node->store)
+	if (!node->store || node->store[0] == '\0')
 		return (NULL);
-	while (node->store[node->i] && node->store[node->i] != '\n')
-		node->i++;
+	if (node->str)
+		node->i = (node->str - node->store) + 1;
+	else
+		node->i = ft_strlen(node->store);
 	node->str = malloc(node->i + 2);
 	if (!node->str)
 		return (NULL);
@@ -67,7 +69,10 @@ static char	*update_buffer(t_list *node)
 {
 	node->i = 0;
 	if (!node->store)
+	{
+		free(node->store);
 		return (NULL);
+	}
 	while (node->store[node->i] && (node->store[node->i]) != '\n')
 		node->i++;
 	node->st = malloc(ft_strlen(node->store) - node->i + 1);
