@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 12:53:46 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/23 01:51:09 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/23 02:23:15 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,5 +38,6 @@ char	*ft_strchr(const char *s, int c);
 char	*ft_strjoin(char *s1, char *s2);
 size_t	ft_strlen(const char *s);
 void	*free_all(t_list **node);
+void	initialized(t_list *node);
 
 #endif
