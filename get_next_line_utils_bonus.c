@@ -6,27 +6,34 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/18 17:35:46 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/22 04:02:24 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/22 13:27:20 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-void	ft_lstadd_back(t_list **lst, t_list *new)
+void	ft_clear_node(t_list **head, t_list *node)
 {
-	t_list	*node;
+	t_list	*curr;
 
-	if (!lst || !new)
+	if (!head || !*head || !node)
 		return ;
-	if (*lst == NULL)
+	if (*head == node)
+		*head = node->next;
+	else
 	{
-		*lst = new;
-		return ;
+		curr = *head;
+		while (curr->next && curr->next != node)
+			curr = curr->next;
+		if (curr->next)
+			curr->next = node->next;
 	}
-	node = *lst;
-	while (node->next != NULL)
-		node = node->next;
-	node->next = new;
+	if (node->store)
+	{
+		free(node->store);
+		node->store = NULL;
+	}
+	free(node);
 }
 
 t_list	*ft_lstnew(void *content)
