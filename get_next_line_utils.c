@@ -6,7 +6,7 @@
 /*   By: yfirat <yfirat@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/14 13:08:01 by yfirat            #+#    #+#             */
-/*   Updated: 2026/05/22 21:23:37 by yfirat           ###   ########.fr       */
+/*   Updated: 2026/05/22 21:32:27 by yfirat           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,9 @@ size_t	ft_strlen(char *s)
 	size_t	i;
 
 	i = 0;
-	while (s[i])
+	if (!s)
+		return (0);
+	while (*s++)
 		i++;
 	return (i);
 }
